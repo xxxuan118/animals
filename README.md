@@ -1,69 +1,39 @@
-# Do Larger Animals Live Longer?
+# Do Heavier Mammals Live Longer?
 
 ## About Me
-I am a freshman learning how Python can be used to explore a simple dataset.
+Hi! I am a freshman student interested in data analysis, Python programming, and exploring biological patterns through data. This project is my first Python data story combining Google Colab, Markdown, and GitHub.
 
 ## My Question
-Is animal body weight related to average lifespan?
+**Do heavier mammals live longer?** Specifically, in a small sample dataset of mammals, is there a positive correlation between body mass and maximum lifespan?
 
 ## My Dataset
-This small **practice dataset** contains animal name, approximate body weight (kg), and average lifespan (years). It is provided for learning Python; it is not intended as a research-quality comparative biology dataset.
+The dataset (`data/anage_mammals_sample.csv`) contains **13 mammal species** collected from the **AnAge (Animal Ageing and Longevity Database)**. It includes three columns:
+- `Species`: Common name of the mammal species
+- `Body_Mass_g`: Adult body mass in grams (ranging from 20.5 g for the house mouse to 3,178,000 g for the Asian elephant)
+- `Maximum_Longevity_yr`: Recorded maximum lifespan in years (ranging from 3.8 years for the rat to 122.5 years for humans)
 
 ## Python Tools
-- Python
-- pandas
-- matplotlib
+In Google Colab, I used basic Python along with the following libraries:
+- `pandas`: To load the CSV dataset, inspect columns, and compute summary statistics and correlation coefficients
+- `numpy`: To apply a $\log_{10}$ transformation to body mass
+- `matplotlib`: To create and export scatter plots comparing body mass and maximum longevity
 
 ## Results
-### Figure 1. Body weight and lifespan
-![Scatter plot](images/weight_vs_lifespan.png)
 
-In this small practice dataset, some larger animals have longer lifespans, but body size alone does not explain all differences.
+### Figure 1: Body Mass vs. Maximum Longevity (Raw Scale)
+![Mammal Body Mass vs. Maximum Longevity (Raw Scale)](images/scatter_raw.png)
 
-### Figure 2. Lifespan by animal
-![Bar chart](images/lifespan_bar.png)
+### Figure 2: $\log_{10}$(Body Mass) vs. Maximum Longevity
+<img width="788" height="490" alt="體重年齡圖" src="https://github.com/user-attachments/assets/30e54087-9c0b-4ab7-9c63-7231ce8eb6b7" />
 
-The animals in the dataset show a wide range of average lifespans.
+### Interpretation
+In this 13-species sample, there is a **positive correlation** between body mass and maximum longevity ($r \approx 0.44$ on the raw scale, increasing to $r \approx 0.53$ when body mass is transformed with $\log_{10}$). Larger mammals such as the Asian elephant (88 years) and horse (57 years) generally live longer than small rodents like the house mouse (4.0 years) and rat (3.8 years). However, body size alone does not explain all variation in lifespan—for instance, **humans** (122.5 years) and **naked mole-rats** (37.0 years) live much longer than expected for their body weight.
 
 ## Code I Can Explain
-### 1. Read a CSV file
+
+1. **Reading the dataset with `pandas`:**
 ```python
-df = pd.read_csv('animals.csv')
-```
-This reads the CSV file and stores the table in a pandas DataFrame called `df`.
-
-### 2. Calculate a mean
-```python
-df['Lifespan'].mean()
-```
-This selects the `Lifespan` column and calculates its average.
-
-### 3. Make a scatter plot
-```python
-plt.scatter(df['Weight'], df['Lifespan'])
-```
-This plots body weight on the x-axis and lifespan on the y-axis.
-
-## How I Used GenAI
-I asked GenAI to explain why a log scale could make body weights easier to visualize. I then checked the code and made sure I could explain what it did.
-
-## What I Learned
-I learned how to read a CSV file, calculate a simple summary, create figures, organize a GitHub repository, and explain Python code in my own words.
-
-## Notebook
-[Open the Jupyter notebook](notebook/animal_lifespan_project.ipynb)
-
-
-## My Colab Notebook
-
-The submitted notebook is available here:
-
-[Open My Jupyter Notebook](https://drive.google.com/file/d/1VOxt15QOg2-UCkL-bt2u8nG-z-0tpAGs/view?usp=sharing)
-
-> Make sure the Google Drive sharing setting is **Anyone with the link → Viewer** so the notebook can be opened by your instructor.
-
-
-## Project Demonstration Video
+df = pd.read_csv('anage_mammals_sample.csv')
 The submitted student repository should also contain an MP4 laptop screen recording demonstrating the project. In the video, briefly show the GitHub README, open/run the notebook, explain the two figures, and explain at least one code block.
 
 Example filename: `video/project_demo.mp4`
