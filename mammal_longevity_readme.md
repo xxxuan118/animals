@@ -34,3 +34,5 @@ In this 13-species sample, there is a **positive correlation** between body mass
 1. **Reading the dataset with `pandas`:**
 ```python
 df = pd.read_csv('anage_mammals_sample.csv')
+df['log10_Body_Mass_g'] = np.log10(df['Body_Mass_g'])
+plt.scatter(df['log10_Body_Mass_g'], df['Maximum_Longevity_yr'])
