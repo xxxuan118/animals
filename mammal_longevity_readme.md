@@ -21,7 +21,7 @@ In Google Colab, I used basic Python along with the following libraries:
 ## Results
 
 ### Figure 1: Body Mass vs. Maximum Longevity (Raw Scale)
-![Body Mass vs. Maximum Longevity](images/scatter_raw.png)
+![Mammal Body Mass vs. Maximum Longevity (Raw Scale)](images/scatter_raw.png)
 
 ### Figure 2: $\log_{10}$(Body Mass) vs. Maximum Longevity
 <img width="788" height="490" alt="體重年齡圖" src="https://github.com/user-attachments/assets/30e54087-9c0b-4ab7-9c63-7231ce8eb6b7" />
